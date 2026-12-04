@@ -1,0 +1,18 @@
+
+<div class="container">
+    <h1>CHI TIẾT SÁCH</h1>
+
+    <div class="detail">
+        <p><strong>Mã sách:</strong> {{book.ma}}</p>
+        <p><strong>Tên sách:</strong> {{book.ten}}</p>
+        <p><strong>Tác giả:</strong> {{book.tacGia}}</p>
+        <p><strong>Thể loại:</strong> {{book.theLoai}}</p>
+        <p><strong>Năm xuất bản:</strong> {{book.nam}}</p>
+        <p><strong>Số lượng:</strong> {{book.soLuong}}</p>
+    </div>
+
+    <div class="top-actions">
+        <a href="/books/{{book.id}}/edit" class="btn">SỬA THÔNG TIN</a>
+        <a href="/books" class="btn gray">QUAY LẠI</a>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+{
+  "name": "bt05-quan-ly-sach",
+  "version": "1.0.0",
+  "description": "Ung dung quan ly sach theo mo hinh MVC",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "express-handlebars": "^8.0.1"
+  }
+}

@@ -1,0 +1,37 @@
+
+<div class="container">
+    <h1>{{heading}}</h1>
+
+    {{#if error}}
+        <div class="error">{{error}}</div>
+    {{/if}}
+
+    <form action="{{action}}" method="POST">
+        <label>Mã sách:</label>
+        <input type="text" name="ma"
+            value="{{book.ma}}" required>
+
+        <label>Tên sách:</label>
+        <input type="text" name="ten"
+            value="{{book.ten}}" required>
+
+        <label>Tác giả:</label>
+        <input type="text" name="tacGia"
+            value="{{book.tacGia}}" required>
+
+        <label>Thể loại:</label>
+        <input type="text" name="theLoai"
+            value="{{book.theLoai}}" required>
+
+        <label>Năm xuất bản:</label>
+        <input type="number" name="nam"
+            value="{{book.nam}}" min="1" max="2026" required>
+
+        <label>Số lượng:</label>
+        <input type="number" name="soLuong"
+            value="{{book.soLuong}}" min="0" required>
+
+        <button type="submit">LƯU THÔNG TIN</button>
+        <a href="/books" class="btn gray">QUAY LẠI</a>
+    </form>
+</div>

@@ -1,0 +1,68 @@
+
+<div class="container">
+    <h1>QUẢN LÝ THƯ VIỆN SÁCH</h1>
+    <p class="subtitle">Hệ thống quản lý thông tin sách</p>
+
+    <div class="top-actions">
+        <a href="/books/add" class="btn">+ THÊM SÁCH MỚI</a>
+    </div>
+
+    <form action="/books/search" method="GET" class="search">
+        <input
+            type="text"
+            name="q"
+            value="{{keyword}}"
+            placeholder="Nhập mã sách, tên sách, tác giả..."
+        >
+        <button type="submit">TÌM KIẾM</button>
+        <a href="/books" class="btn gray">LÀM MỚI</a>
+    </form>
+
+    <h2>DANH SÁCH SÁCH</h2>
+
+    {{#if books.length}}
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã sách</th>
+                    <th>Tên sách</th>
+                    <th>Tác giả</th>
+                    <th>Thể loại</th>
+                    <th>Năm XB</th>
+                    <th>Số lượng</th>
+                    <th>Chức năng</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {{#each books}}
+                <tr>
+                    <td>{{this.ma}}</td>
+                    <td>{{this.ten}}</td>
+                    <td>{{this.tacGia}}</td>
+                    <td>{{this.theLoai}}</td>
+                    <td>{{this.nam}}</td>
+                    <td>{{this.soLuong}}</td>
+                    <td class="actions">
+                        <a href="/books/{{this.id}}" class="view">Xem</a>
+
+                        <a href="/books/{{this.id}}/edit" class="edit">Sửa</a>
+
+                        <form action="/books/{{this.id}}/delete"
+                              method="POST"
+                              onsubmit="return confirm('Bạn có chắc muốn xóa sách này?')">
+                            <button type="submit" class="delete">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+    {{else}}
+        <p class="empty">Không tìm thấy sách phù hợp!</p>
+    {{/if}}
+
+    <p class="total">Tổng số sách: {{books.length}}</p>
+</div>
